@@ -1,0 +1,5 @@
+class Asignatura {
+  private:
+
+  public:
+}
