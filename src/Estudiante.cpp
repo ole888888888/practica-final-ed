@@ -19,3 +19,7 @@ int Estudiante::getId() const {
 std::string Estudiante::getNombre() const {
   return nombre;
 }
+
+bool Estudiante::operator<(const Estudiante& otro) const {
+  return id < otro.id;
+}

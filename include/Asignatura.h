@@ -6,7 +6,6 @@
 #ifndef ASIGNATURA
 #define ASIGNATURA
 
-#include "Estudiante.h"
 #include "Asignatura.h"
 
 class Asignatura {
