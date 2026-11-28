@@ -8,15 +8,15 @@ class Asignatura {
   private:
     string codigo;
     string nombre;
-    //Clave id del estudiante
-    map<int, Estudiante> estudiantes;
+    // Set que guarda cuantos estudiantes tiene matriculados una asignatura
+    set<Estudiante> estudiantes;
 
   public:
     //Constructor que inicializa a cero
     Asignatura(){
       codigo = "";
       nombre = "";
-      //NOTA: map ya inicializa a vacio cuando se crea el dato
+      //NOTA: set ya inicializa a vacio cuando se declara el dato
     }
 
     //Constructor con dos parametros
