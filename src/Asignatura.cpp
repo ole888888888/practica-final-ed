@@ -4,14 +4,7 @@ using namespace std;
 #include <iostream>
 #include <map>
 
-class Asignatura {
-  private:
-    string codigo;
-    string nombre;
-    // Set que guarda cuantos estudiantes tiene matriculados una asignatura
-    set<Estudiante> estudiantes;
 
-  public:
     //Constructor que inicializa a cero
     Asignatura(){
       codigo = "";
@@ -29,4 +22,3 @@ class Asignatura {
     bool operator<(const Asignatura& otro) const{
       return this->codigo < otro.codigo;
     }
-};

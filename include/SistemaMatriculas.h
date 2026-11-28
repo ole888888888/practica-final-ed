@@ -14,7 +14,7 @@ class SistemaMatriculas {
     map<Asignatura, set<int>> matriculas; // asignaturas -> estudiantes
 
   public:
-    void altaEstudiantil(int id, const string &nombre);
+    void altaEstudiante(int id, const string &nombre);
     void bajaEstudiante(int id);
     void crearAsignatura(const string &nombre);
     void eliminarAsignatura(const string& nombre);
