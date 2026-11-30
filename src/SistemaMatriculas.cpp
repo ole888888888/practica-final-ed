@@ -1,29 +1,59 @@
-#include <map>
 #include <set>
-#include "Estudiante.h"
-#include "Asignatura.h"
+#include <map>
+#include "include/SistemaMatriculas.h"
+#include "include/Estudiante.h"
+#include "include/Asignatura.h"
 
-  map<int, Estudiante> estudiantes; // id -> estudiante
-  map<Asignatura, set<int>> matriculas; // asignaturas -> estudiantes
+void SistemaMatriculas::altaEstudiantil(int id, const std::string &nombre) {
+  Estudiante est(id, nombre);
+  estudiantes.emplace(id, est);
+}
 
-
-  void altaEstudiante(int id, const string &nombre){
-    estudiantes.insert({id, Estudiante(id, nombre)});
+void SistemaMatriculas::bajaEstudiante(const int id) {
+  estudiantes.erase(id);
+  for (auto& [asignatura, set_enteros] : clase) {
+    if (set_enteros.contains(id))
+      set_enteros.erase(set_enteros.find(id));
   }
+}
 
-  void bajaEstudiante(int id){
-    estudiantes.erase(id);
+void SistemaMatriculas::crearAsignatura(const std::string &codigo, const std::string &nombre) {
+  matriculas.try_emplace(Asignatura(codigo, asignatura));
+}
+
+void SistemaMatriculas::eliminarAsignatura(const std::string& codigo) { 
+  matriculas.erase(Asignatura(codigo, ""));
+}
+
+// Lo más seguro es que ni este ni el siguiente funcione. 
+void SistemaMatriculas::matricular(int id, const std::string& codigo) {
+  if (estudiantes.contains(id)) {
+     // Buscamos la asignatura por el código.
+     auto asig = matriculas.find(Asignatura(codigo, ""));
+     // Añadimos el alumno al segundo campo del map.
+     asig*.second().insert(id);
   }
+}
 
-  void crearAsignatura(const string &nombre){
-    Asignatura asignatura("", nombre);    
-    
-    matriculas.insert({asignatura, {}});
-    }
+void SistemaMatriculas::desmatricular(int id, const std::string& asignatura) {
+  auto asig = matriculas.find(Asignatura(codigo, ""));
+  asig*.second().erase(id);
+}
 
-  void eliminarAsignatura(const string& nombre);
-  void matricular(int id, const string& asignatura);
-  void desmatricular(int id, const string& asignatura);
-  void listarEstudiantes() const;
-  void listarAsignaturas() const;
-  void estudiantesPorAsignatura(const string& asignatura) const;
+void SistemaMatriculas::listarEstudiantes() const {
+  for(auto& estudiante : estudiantes) {
+    // Tengo que añadirle a Estudiante el to_string.
+    std::cout << estudiante.second().to_string() << std::endl;
+  }
+}
+
+void SistemaMatriculas::listarAsignaturas() const {
+  for(auto& matricula : matriculas) {
+    // Tengo que añadirle a Asignatura el to_string.
+    std::cout << matricula.first().to_string() << std::endl;
+  }
+}
+
+void SistemaMatriculas::estudiantesPorAsignatura(const std::string& asignatura) const {
+
+}

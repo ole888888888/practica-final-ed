@@ -3,17 +3,20 @@
  * @brief Cabecera de la clase Asignatura
  */
 
-#include "Estudiante.h"
+#ifndef ASIGNATURA
+#define ASIGNATURA
+
+#include "Asignatura.h"
 
 class Asignatura {
   private:
-    string codigo;
-    string nombre;
-    // Set que guarda cuantos estudiantes tiene matriculados una asignatura
-    set<Estudiante> estudiantes;
+    std::string codigo;
+    std::string nombre;
 
   public:
     Asignatura();
-    Asignatura(const string& codigo, const string& nombre);
+    Asignatura(const std::string& codigo, const std::string& nombre);
     bool operator<(const Asignatura& otro) const;
 };
+
+#endif ASIGNATURA
