@@ -36,8 +36,8 @@ void SistemaMatriculas::matricular(int id, const std::string& codigo) {
 }
 
 void SistemaMatriculas::desmatricular(int id, const std::string& asignatura) {
-  auto asig = matriculas.find(Asignatura(codigo, ""));
-  asig*.second().erase(id);
+  auto asig = matriculas.find(Asignatura(asignatura, ""));
+  asig->second.erase(id);
 }
 
 void SistemaMatriculas::listarEstudiantes() const {
@@ -55,5 +55,13 @@ void SistemaMatriculas::listarAsignaturas() const {
 }
 
 void SistemaMatriculas::estudiantesPorAsignatura(const std::string& asignatura) const {
-
+  auto asig = matriculas.find(Asignatura(asignatura, ""));
+  if (asig != matriculas.end()) {
+    for(auto& id_estudiante : asig->second) {
+      auto it = estudiantes.find(id_estudiante);
+      if (it != estudiantes.end()) {
+        std::cout << it->second << '\n';
+      }
+    }
+  }
 }

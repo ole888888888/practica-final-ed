@@ -6,8 +6,6 @@
 #ifndef ASIGNATURA
 #define ASIGNATURA
 
-#include "Asignatura.h"
-
 class Asignatura {
   private:
     std::string codigo;

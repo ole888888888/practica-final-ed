@@ -1,9 +1,7 @@
-#include "Asignatura.h"
-#include "Estudiante.h"
-using namespace std;
-#include <iostream>
-#include <map>
+#include "include/Asignatura.h"
+#include "include/Estudiante.h"
 
+#include <iostream>
 
 //Constructor que inicializa a cero
   Asignatura(){
@@ -13,7 +11,7 @@ using namespace std;
   }
 
   //Constructor con dos parametros
-  Asignatura(const string& codigo, const string& nombre){
+  Asignatura(const std::string& codigo, const std::string& nombre){
     this->codigo = codigo;
     this->nombre = nombre;
   }
