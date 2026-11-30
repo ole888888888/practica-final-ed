@@ -9,6 +9,8 @@ class Asignatura {
   private:
     string codigo;
     string nombre;
+    // Set que guarda cuantos estudiantes tiene matriculados una asignatura
+    set<Estudiante> estudiantes;
 
   public:
     Asignatura();
