@@ -14,7 +14,12 @@ class Estudiante {
     std::string nombre;
     std::set<Asignatura> asignaturas;
 
-    bool operator<(const Estudiante &otro) const;
+  /**
+   * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'
+   * @param otro Referencia al objeto con el que se va a realizar la comparación
+   * @return true si el id del objeto implícito es menor o false si es mayor
+   */
+  bool operator<(const Estudiante &otro) const;
 
   public:
     Estudiante();
