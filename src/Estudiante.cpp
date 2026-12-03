@@ -1,52 +1,37 @@
-/**
- * @file Estudiante.h
- * @brief Cabecera de la clase Estudiante.
- */
+#include <iostream>
+#include "Estudiante.h"
+using namespace std;
 
-#include <set>
-#include "Asignatura.h"
-
-class Estudiante
+// Implementamos el método privado de la clase Estudiante para comparar dos objetos 'Estudiante'
+bool Estudiante::operator<(const Estudiante &otro) const
 {
-private:
-  int id;
-  string nombre;
-  set<Asignatura> asignaturas;
+    return this.id < otro.id;
+}
 
-  /**
-   * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'
-   * @param otro Referencia al objeto con el que se va a realizar la comparación
-   * @return true si el id del objeto implícito es menor o false si es mayor
-   */
-  bool operator<(const Estudiante &otro) const;
+// Implementamos el constructor por defecto
+Estudiante::Estudiante() : id(0), nombre(""), asignaturas() {}
 
-public:
-  /**
-   * @brief Constructor por defecto de la clase Estudiante
-   * Inicializa un estudiante con valores por defecto
-   */
-  Estudiante();
-  /**
-   * @brief Constructor con parámetros de la clase Estudiante
-   * @param id Identificador, el cual es único, que se asignará al estudiante
-   * @param nombre Nombre que se le asignará al estudiante
-   */
-  Estudiante(int id, const string &nombre);
+// Implementamos el constructor con dos parámetros
+Estudiante::Estudiante(int id, const string &nombre) : id(id), nombre(nombre), asignaturas() {}
 
-  /**
-   * @brief Método de consulta del id del Estudiante
-   * @return Devuelve el id del estudiante
-   */
-  int getId() const;
+// Método de consulta del id
+int Estudiante::getId() const
+{
+    return id;
+}
 
-  /**
-   * @brief Método de consulta del nombre del Estudiante
-   * @return Devuelve el nombre del estudiante
-   */
-  string getNombre() const;
+// Método de consulta del nombre
+string Estudiante::getNombre() const
+{
+    return nombre;
+}
 
-  /**
-   *@brief Método para mostrar la salida serializada
-   */
-  void mostrar() const;
-};
+// Método para serializar la del objeto Estudiante
+void Estudiante::mostrar() const
+{
+    cout << "El estudiante " << id << " con nombre " << nombre << "tiene las siguientes asignaturas: " << endl;
+    for (auto it = asignaturas.begin(); it != asignaturas.end(); ++it)
+    {
+        cout << *it << " ";
+    }
+}
