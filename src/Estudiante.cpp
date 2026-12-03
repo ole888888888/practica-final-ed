@@ -1,25 +1,37 @@
-/**
- * @file Estudiante.h
- * @brief Definición de la clase Estudiante.
- */
+#include <iostream>
+#include "Estudiante.h"
+using namespace std;
 
-#include <set>
-#include "include/Estudiante.h"
-#include "include/Asignatura.h"
-
-Estudiante::Estudiante() :id(0), nombre("NULL") {}
-
-Estudiante::Estudiante(int id, const std::string& nombre) 
-  :id(id), nombre(nombre) {}
-
-int Estudiante::getId() const {
-  return id;
+// Implementamos el método privado de la clase Estudiante para comparar dos objetos 'Estudiante'
+bool Estudiante::operator<(const Estudiante &otro) const
+{
+    return this.id < otro.id;
 }
 
-std::string Estudiante::getNombre() const {
-  return nombre;
+// Implementamos el constructor por defecto
+Estudiante::Estudiante() : id(0), nombre(""), asignaturas() {}
+
+// Implementamos el constructor con dos parámetros
+Estudiante::Estudiante(int id, const string &nombre) : id(id), nombre(nombre), asignaturas() {}
+
+// Método de consulta del id
+int Estudiante::getId() const
+{
+    return id;
 }
 
-bool Estudiante::operator<(const Estudiante& otro) const {
-  return id < otro.id;
+// Método de consulta del nombre
+string Estudiante::getNombre() const
+{
+    return nombre;
+}
+
+// Método para serializar la del objeto Estudiante
+void Estudiante::mostrar() const
+{
+    cout << "El estudiante " << id << " con nombre " << nombre << "tiene las siguientes asignaturas: " << endl;
+    for (auto it = asignaturas.begin(); it != asignaturas.end(); ++it)
+    {
+        cout << *it << " ";
+    }
 }

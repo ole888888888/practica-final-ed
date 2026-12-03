@@ -2,17 +2,16 @@
  * @file Estudiante.h
  * @brief Cabecera de la clase Estudiante.
  */
-#ifndef ESTUDIANTE
-#define ESTUDIANTE
 
 #include <set>
 #include "Asignatura.h"
 
-class Estudiante {
-  private:
-    int id;
-    std::string nombre;
-    std::set<Asignatura> asignaturas;
+class Estudiante
+{
+private:
+  int id;
+  string nombre;
+  set<Asignatura> asignaturas;
 
   /**
    * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'
@@ -21,11 +20,33 @@ class Estudiante {
    */
   bool operator<(const Estudiante &otro) const;
 
-  public:
-    Estudiante();
-    Estudiante(int id, const std::string& nombre);
-    int getId() const;
-    std::string getNombre() const;
-};
+public:
+  /**
+   * @brief Constructor por defecto de la clase Estudiante
+   * Inicializa un estudiante con valores por defecto
+   */
+  Estudiante();
+  /**
+   * @brief Constructor con parámetros de la clase Estudiante
+   * @param id Identificador, el cual es único, que se asignará al estudiante
+   * @param nombre Nombre que se le asignará al estudiante
+   */
+  Estudiante(int id, const string &nombre);
 
-#endif ESTUDIANTE
+  /**
+   * @brief Método de consulta del id del Estudiante
+   * @return Devuelve el id del estudiante
+   */
+  int getId() const;
+
+  /**
+   * @brief Método de consulta del nombre del Estudiante
+   * @return Devuelve el nombre del estudiante
+   */
+  string getNombre() const;
+
+  /**
+   *@brief Método para mostrar la salida serializada
+   */
+  void mostrar() const;
+};
