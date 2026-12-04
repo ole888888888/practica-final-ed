@@ -1,22 +1,24 @@
+/**
+ * @file Asignatura.cpp
+ * @brief Definicion de la clase Asignatura.
+ */
+
+#include <iostream>
 #include "include/Asignatura.h"
 #include "include/Estudiante.h"
 
-#include <iostream>
-
-//Constructor que inicializa a cero
-  Asignatura(){
-    codigo = "";
-    nombre = "";
-    //NOTA: set ya inicializa a vacio cuando se declara el dato
-  }
+  // Los string se inicializan a "" por defecto.
+  Asignatura(){}
 
   //Constructor con dos parametros
-  Asignatura(const std::string& codigo, const std::string& nombre){
-    this->codigo = codigo;
-    this->nombre = nombre;
+  Asignatura(const std::string& codigo, const std::string& nombre) : codigo(codigo), nombre(nombre){}
+
+  //Devuelve si una asignatura es menor a otra.
+  bool operator<(const Asignatura& otro) const {
+    return codigo < otro.codigo;
   }
 
-  //Devuelve si una asignatura es menor a otra (por codigo)
-  bool operator<(const Asignatura& otro) const{
-    return this->codigo < otro.codigo;
+  std::ostream& operator<<(std::operator& os, const Asignatura& a) {
+    os << a.codigo << " - " << a.nombre;
+    return os;
   }

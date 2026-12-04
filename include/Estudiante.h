@@ -3,22 +3,20 @@
  * @brief Cabecera de la clase Estudiante.
  */
 
+#ifndef ESTUDIANTE
+#define ESTUDIANTE
+
 #include <set>
+#include <iostream>
 #include "Asignatura.h"
 
 class Estudiante
 {
 private:
   int id;
-  string nombre;
-  set<Asignatura> asignaturas;
-
-  /**
-   * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'
-   * @param otro Referencia al objeto con el que se va a realizar la comparación
-   * @return true si el id del objeto implícito es menor o false si es mayor
-   */
-  bool operator<(const Estudiante &otro) const;
+  std::string nombre;
+  // No creo que queramos usar esto, más que nada porque tenemos datos repetidos.
+  std::set<Asignatura> asignaturas;
 
 public:
   /**
@@ -31,7 +29,7 @@ public:
    * @param id Identificador, el cual es único, que se asignará al estudiante
    * @param nombre Nombre que se le asignará al estudiante
    */
-  Estudiante(int id, const string &nombre);
+  Estudiante(int id, const std::string &nombre);
 
   /**
    * @brief Método de consulta del id del Estudiante
@@ -43,10 +41,21 @@ public:
    * @brief Método de consulta del nombre del Estudiante
    * @return Devuelve el nombre del estudiante
    */
-  string getNombre() const;
+  std::string getNombre() const;
 
   /**
    *@brief Método para mostrar la salida serializada
    */
   void mostrar() const;
+
+  /**
+  * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'
+  * @param otro Referencia al objeto con el que se va a realizar la comparación
+  * @return true si el id del objeto implícito es menor o false si es mayor
+  */
+  bool operator<(const Estudiante &otro) const;
+
+  friend std::ostream& operator<<(std::ostream& os, const Estudiante& e);
 };
+
+#endif

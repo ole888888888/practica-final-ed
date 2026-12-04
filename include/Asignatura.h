@@ -6,6 +6,8 @@
 #ifndef ASIGNATURA
 #define ASIGNATURA
 
+#include <iostream>
+
 class Asignatura {
   private:
     std::string codigo;
@@ -15,6 +17,7 @@ class Asignatura {
     Asignatura();
     Asignatura(const std::string& codigo, const std::string& nombre);
     bool operator<(const Asignatura& otro) const;
+    friend std::ostream& operator<<(std::ostream& os, const Asignatura& a);
 };
 
-#endif ASIGNATURA
+#endif

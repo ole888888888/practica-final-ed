@@ -2,6 +2,7 @@
  * @file SistemaMatriculas.h
  * @brief Cabecera de la clase SistemaMatriculas.
  */
+
 #ifndef SISTMAT
 #define SISTMAT
 
@@ -18,7 +19,7 @@ class SistemaMatriculas {
   public:
     void altaEstudiantil(int id, const std::string &nombre);
     void bajaEstudiante(int id);
-    void crearAsignatura(const std::string &nombre);
+    void crearAsignatura(const std::string &codigo, const std::string &nombre);
     void eliminarAsignatura(const std::string& nombre);
     void matricular(int id, const std::string& asignatura);
     void desmatricular(int id, const std::string& asignatura);
@@ -27,4 +28,4 @@ class SistemaMatriculas {
     void estudiantesPorAsignatura(const std::string& asignatura) const;
 };
 
-#endif SISTMAT
+#endif
