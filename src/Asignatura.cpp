@@ -7,18 +7,26 @@
 #include "include/Asignatura.h"
 #include "include/Estudiante.h"
 
-  // Los string se inicializan a "" por defecto.
-  Asignatura(){}
+// Los string se inicializan a "" por defecto.
+Asignatura::Asignatura(){}
 
-  //Constructor con dos parametros
-  Asignatura(const std::string& codigo, const std::string& nombre) : codigo(codigo), nombre(nombre){}
+//Constructor con dos parametros
+Asignatura::Asignatura(const std::string& codigo, const std::string& nombre) : codigo(codigo), nombre(nombre){}
 
-  //Devuelve si una asignatura es menor a otra.
-  bool operator<(const Asignatura& otro) const {
-    return codigo < otro.codigo;
-  }
+std::string Asignatura::getCodigo() {
+  return codigo;
+}
 
-  std::ostream& operator<<(std::operator& os, const Asignatura& a) {
-    os << a.codigo << " - " << a.nombre;
-    return os;
-  }
+std::string Asignatura::getNombre() {
+  return nombre;
+}
+
+//Devuelve si una asignatura es menor a otra.
+bool Asignatura::operator<(const Asignatura& otro) const {
+  return codigo < otro.codigo;
+}
+
+std::ostream& operator<<(std::operator& os, const Asignatura& a) {
+  os << a.codigo << " - " << a.nombre;
+  return os;
+}

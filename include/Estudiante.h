@@ -24,6 +24,7 @@ public:
    * Inicializa un estudiante con valores por defecto
    */
   Estudiante();
+
   /**
    * @brief Constructor con parámetros de la clase Estudiante
    * @param id Identificador, el cual es único, que se asignará al estudiante
@@ -44,7 +45,7 @@ public:
   std::string getNombre() const;
 
   /**
-   *@brief Método para mostrar la salida serializada
+   * @brief Método para mostrar la salida serializada
    */
   void mostrar() const;
 
@@ -55,6 +56,13 @@ public:
   */
   bool operator<(const Estudiante &otro) const;
 
+  /**
+   * @brief Escribe un estudiante en un flujo de salida.
+   * Formato: id - nombre
+   * @param os Flujo de salida en el que se escribe.
+   * @param e Estudiante a escribir.
+   * @return Referencia a os, para poder encadenar salidas.
+   */
   friend std::ostream& operator<<(std::ostream& os, const Estudiante& e);
 };
 

@@ -53,14 +53,12 @@ void SistemaMatriculas::desmatricular(int id, const std::string& asignatura) {
 
 void SistemaMatriculas::listarEstudiantes() const {
   for(auto& estudiante : estudiantes) {
-    // Hay que añadirle a Estudiante el operator<<
     std::cout << estudiante.second << std::endl;
   }
 }
 
 void SistemaMatriculas::listarAsignaturas() const {
   for(auto& matricula : matriculas) {
-    // Hay que añadirle a Asignatura el operator<<
     std::cout << matricula.first << std::endl;
   }
 }
