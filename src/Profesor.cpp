@@ -40,6 +40,8 @@ std::string Profesor::getDepartamento() const{
     return departamento;
 }
 
+int getNumero
+
 // Métodos principales
 void Profesor::anadirAsignatura(const std::string & asignatura){
     asignaturas_impartidas.emplace(asignatura);
@@ -69,10 +71,17 @@ void Profesor::programarExamen(const std::string & asignatura, const std::string
 	fechas_examen[asignatura] = fecha;
 }
 
+void Profesor::eliminarFechaExamen(const std::string & asignatura)
+{
+	fechas_examen.erase(asignatura);
+}
+
 void Profesor::cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha){
 	if (this.existeExamen(asignatura))
 	{
-		this
+		this.eliminarFechaExamen(asignatura);
+		this.programarExamen(asignatura, nueva_fecha);
+	}		
 }
 
 // Mostramos la información completa
