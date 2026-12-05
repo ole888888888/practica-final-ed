@@ -20,6 +20,9 @@ class Profesor
 		// Método privado para ver si existe una cita de tutoría
 		bool existeTutoria(const std::string & horario) const;
 
+		// Método para saber si existe una fecha de examen ya establecida
+		bool existeExamen(const std::string & asignatura) const;
+
 	public:
 		
 		// Constructor con 3 parámetros
@@ -29,6 +32,7 @@ class Profesor
 		int getId() const;
 		std::string getNombre() const;
 		std::string getDepartamento() const;
+		int getTotalAsignaturas() const;
 
 		// Métodos principales
 		void anadirAsignatura(const std::string & asignatura);
@@ -37,6 +41,7 @@ class Profesor
 		void eliminarTutoria(const std::string & horario);
     	void cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion);
 		void programarExamen(const std::string & asignatura, const std::string & fecha);
+		void eliminarFechaExamen(const std::string & asignatura);
     	void cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha); 
 
 		// Mostramos la información completa
