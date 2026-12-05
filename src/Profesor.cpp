@@ -18,6 +18,11 @@ bool Profesor::existeTutoria(const std::string & horario) const{
     return horas_tutoria.count(horario) > 0;
 }
 
+// Método privado para saber si existe un examen ya establecido
+bool Profesor::existeExamen(const std::string & asignatura)
+{
+	return fechas_examen.count(asignatura) > 0;
+}
 
 // Constructor con 3 parámetros
 Profesor::Profesor(int id, const std::string & nombre, const std::string & departamento) : id_profesor(id), nombre(nombre), departamento(departamento){}
@@ -65,7 +70,9 @@ void Profesor::programarExamen(const std::string & asignatura, const std::string
 }
 
 void Profesor::cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha){
-	if (this.existe
+	if (this.existeExamen(asignatura))
+	{
+		this
 }
 
 // Mostramos la información completa
