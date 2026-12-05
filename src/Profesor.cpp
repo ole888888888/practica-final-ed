@@ -46,22 +46,26 @@ void Profesor::eliminarAsignatura(const std::string & asignatura){
 }
 
 void Profesor::registrarTutoria(const std::string & horario, const std::string & ubicacion){
-
+	horas_tutoria[horario] = ubicacion;
 }
 
 void Profesor::eliminarTutoria(const std::string & horario){
-
+	horas_tutoria.erase(horario);
 }
 
 void Profesor::cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion){
-
+	if (this.existeTutoria(horario_antiguo))
+	{
+		this.eliminarTutoria(horario_antiguo);
+		this.registrarTutoria(horario_nuevo, nueva_ubicacion);
+	}
 }
 void Profesor::programarExamen(const std::string & asignatura, const std::string & fecha){
-
+	fechas_examen[asignatura] = fecha;
 }
 
 void Profesor::cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha){
-
+	if (this.existe
 }
 
 // Mostramos la información completa
