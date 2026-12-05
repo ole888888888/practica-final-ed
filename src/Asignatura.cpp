@@ -26,7 +26,7 @@ bool Asignatura::operator<(const Asignatura& otro) const {
   return codigo < otro.codigo;
 }
 
-std::ostream& operator<<(std::operator& os, const Asignatura& a) {
+std::ostream& operator<<(std::ostream& os, const Asignatura& a) {
   os << a.codigo << " - " << a.nombre;
   return os;
 }
