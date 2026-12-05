@@ -1,53 +1,46 @@
 #ifndef PROFESOR
 #define PROFESOR
+#include <iostream>
+#include <set>
+#include <map>
+
 class Profesor
 {
 	private:
 		int id_profesor;
-		string nombre;
-		string departamento;
-		set<string> asignaturas_impartidas;
-		map<string, string> horas_tutoria; // first: fecha (en formato toString) y second: el despacho. Ejemplo: ("15/12/2026", "Despacho 210")
-		map<string, string> fechas_examen; // first : Asignatura, second: fecha en formato toString. Ejemplo: ("ED", "15/12/2026")
+		std::string nombre;
+		std::string departamento;
+		std::set<std::string> asignaturas_impartidas;
+		std::map<std::string, std::string> horas_tutoria; // first: fecha (en formato toString) y second: el despacho. Ejemplo: ("15/12/2026", "Despacho 210")
+		std::map<std::string, std::string> fechas_examen; // first : Asignatura, second: fecha en formato toString. Ejemplo: ("ED", "15/12/2026")
 		
 		// Método privado para saber si un profesor imparte una asignatura dado el nombre de la asignatura
-		bool imparteAsignatura(const string & nombre) const;
+		bool imparteAsignatura(const std::string & nombre) const;
 
 		// Método privado para ver si existe una cita de tutoría
-		bool existeTutoria(const string & horario) const;
+		bool existeTutoria(const std::string & horario) const;
 
 	public:
 		
 		// Constructor con 3 parámetros
-		Profesor(int id, const string & nombre, const string & departamento);
+		Profesor(int id, const std::string & nombre, const std::string & departamento);
 		
 		// Getters
 		int getId() const;
-		string getNombre() const;
-		string getDepartamento() const;
+		std::string getNombre() const;
+		std::string getDepartamento() const;
 
 		// Métodos principales
-		void anadirAsignatura(const string & asignatura);
-		void eliminarAsignatura(const string & asignatura);
-		void registrarTutoria(const string & horario, const string & ubicacion);
-		void eliminarTutoria(const string & horario);
-    void cambiarTutoria(const string& horario_antiguo, const string& horario_nuevo, const string& nueva_ubicacion);
-		void programarExamen(const string & asignatura, const string & fecha);
-    void cambiarFechaExamen(const string& asignatura, const string& nueva_fecha); 
+		void anadirAsignatura(const std::string & asignatura);
+		void eliminarAsignatura(const std::string & asignatura);
+		void registrarTutoria(const std::string & horario, const std::string & ubicacion);
+		void eliminarTutoria(const std::string & horario);
+    	void cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion);
+		void programarExamen(const std::string & asignatura, const std::string & fecha);
+    	void cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha); 
 
 		// Mostramos la información completa
 		void mostrar() const;
 };
-
-
-
-
-
-
-
-
-
-
-
 
 #endif

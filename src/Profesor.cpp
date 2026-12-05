@@ -8,43 +8,47 @@
 
 // Método privado para saber si un profesor imparte una asignatura dado el nombre de la asignatura
 bool Profesor::imparteAsignatura(const std::string & nombre) const{
-
+    // Si count devuelve 1, es que la asignatura está en el set. Si devuelve 0, no está
+    return asignaturas_impartidas.count(nombre) > 0;
 }
 
 // Método privado para ver si existe una cita de tutoría
 bool Profesor::existeTutoria(const std::string & horario) const{
-
+    // Si count devuelve 1, es que el horario está en el map. Si devuelve 0, no está
+    return horas_tutoria.count(horario) > 0;
 }
 
 
 // Constructor con 3 parámetros
-Profesor::Profesor(int id, const std::string & nombre, const std::string & departamento){
-    
-}
+Profesor::Profesor(int id, const std::string & nombre, const std::string & departamento) : id_profesor(id), nombre(nombre), departamento(departamento){}
 		
 // Getters
 int Profesor::getId() const{
-
+    return id_profesor; 
 }
 
 std::string Profesor::getNombre() const{
-
+    return nombre;
 }
 
 std::string Profesor::getDepartamento() const{
-
+    return departamento;
 }
 
 // Métodos principales
 void Profesor::anadirAsignatura(const std::string & asignatura){
-
+    asignaturas_impartidas.emplace(asignatura);
+    //Nota: Hacemos uso de emplace() frente a insert() por motivos de eficiencia
 }
+
 void Profesor::eliminarAsignatura(const std::string & asignatura){
-
+    asignaturas_impartidas.erase(asignatura);
 }
+
 void Profesor::registrarTutoria(const std::string & horario, const std::string & ubicacion){
 
 }
+
 void Profesor::eliminarTutoria(const std::string & horario){
 
 }

@@ -36,7 +36,7 @@ void SistemaMatriculas::matricular(int id, const std::string& codigo) {
   // Solo lo matriculamos si ya existe el alumno.
   if (estudiantes.contains(id)) {
      // Buscamos la asignatura en la que queremos matricularlo por el código.
-     map<int, Estudiante>::iterator asig = matriculas.find(Asignatura(codigo, ""));
+     std::map<int, Estudiante>::iterator asig = matriculas.find(Asignatura(codigo, ""));
      // Añadimos el alumno al segundo campo del map (el set de int).
      if (asig != matriculas.end())
       asig->second.insert(id);
@@ -45,7 +45,7 @@ void SistemaMatriculas::matricular(int id, const std::string& codigo) {
 
 void SistemaMatriculas::desmatricular(int id, const std::string& asignatura) {
   // Buscamos la asignatura de la que queremos desmatricularlo.
-  map<int,Estudiante>::iterator asig = matriculas.find(Asignatura(asignatura, ""));
+  std::map<int,Estudiante>::iterator asig = matriculas.find(Asignatura(asignatura, ""));
   // Eliminamos el id del alumno de la lista de enteros.
   if (asig != matriculas.end())
     asig->second.erase(id);
