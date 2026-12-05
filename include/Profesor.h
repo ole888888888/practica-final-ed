@@ -20,6 +20,9 @@ class Profesor
 		// Método privado para ver si existe una cita de tutoría
 		bool existeTutoria(const std::string & horario) const;
 
+		// Método para saber si existe una fecha de examen ya establecida
+		bool existeExamen(const std::string & asignatura) const;
+
 	public:
 		
 		// Constructor con 3 parámetros
@@ -29,6 +32,7 @@ class Profesor
 		int getId() const;
 		std::string getNombre() const;
 		std::string getDepartamento() const;
+		int getTotalAsignaturas() const;
 
 		// Métodos principales
 		void anadirAsignatura(const std::string & asignatura);
