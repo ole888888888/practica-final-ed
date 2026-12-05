@@ -25,8 +25,8 @@ std::string Estudiante::getNombre() const {
 // Método para serializar la del objeto Estudiante
 void Estudiante::mostrar() const {
     std::cout << "El estudiante " << id << " con nombre " << nombre << " tiene las siguientes asignaturas: " << std::endl;
-    for (auto& it : asignaturas) {
-        std::cout << *it << " ";
+    for (auto& asignatura : asignaturas) {
+        std::cout << asignatura << " ";
     }
 }
 
