@@ -41,6 +41,7 @@ class Profesor
 		void eliminarTutoria(const std::string & horario);
     	void cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion);
 		void programarExamen(const std::string & asignatura, const std::string & fecha);
+		void eliminarFechaExamen(const std::string & asignatura);
     	void cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha); 
 
 		// Mostramos la información completa
