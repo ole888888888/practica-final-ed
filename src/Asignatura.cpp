@@ -13,11 +13,11 @@ Asignatura::Asignatura(){}
 //Constructor con dos parametros
 Asignatura::Asignatura(const std::string& codigo, const std::string& nombre) : codigo(codigo), nombre(nombre){}
 
-std::string Asignatura::getCodigo() {
+std::string Asignatura::getCodigo() const {
   return codigo;
 }
 
-std::string Asignatura::getNombre() {
+std::string Asignatura::getNombre() const {
   return nombre;
 }
 

@@ -1,1 +1,70 @@
+/**
+ * @file Profesor.cpp
+ * @brief Definición de la clase Profesor.
+ */
+
+#include <iostream>
+#include "Profesor.h"
+
+// Método privado para saber si un profesor imparte una asignatura dado el nombre de la asignatura
+bool Profesor::imparteAsignatura(const std::string & nombre) const{
+
+}
+
+// Método privado para ver si existe una cita de tutoría
+bool Profesor::existeTutoria(const std::string & horario) const{
+
+}
+
+
+// Constructor con 3 parámetros
+Profesor::Profesor(int id, const std::string & nombre, const std::string & departamento){
+    
+}
+		
+// Getters
+int Profesor::getId() const{
+
+}
+
+std::string Profesor::getNombre() const{
+
+}
+
+std::string Profesor::getDepartamento() const{
+
+}
+
+// Métodos principales
+void Profesor::anadirAsignatura(const std::string & asignatura){
+
+}
+void Profesor::eliminarAsignatura(const std::string & asignatura){
+
+}
+void Profesor::registrarTutoria(const std::string & horario, const std::string & ubicacion){
+
+}
+void Profesor::eliminarTutoria(const std::string & horario){
+
+}
+
+void Profesor::cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion){
+
+}
+void Profesor::programarExamen(const std::string & asignatura, const std::string & fecha){
+
+}
+
+void Profesor::cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha){
+
+}
+
+// Mostramos la información completa
+void Profesor::mostrar() const{
+
+}
+
+
+
 
