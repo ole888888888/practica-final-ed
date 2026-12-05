@@ -78,13 +78,44 @@ class Profesor
 		 * @param ubicacion Ubicacion del despacho.
 		 */
 		void registrarTutoria(const std::string & horario, const std::string & ubicacion);
+
+		/**
+		 * @brief Elimina una tutoria del profesor.
+		 * @param horario Es la clave de la tutoria a eliminar.
+		 */
 		void eliminarTutoria(const std::string & horario);
+
+		/**
+		 * @brief Cambia una tutoria ya establecida a otra fecha y añadiendo la nueva ubicación como valor.
+		 * @param horario_antiguo Fecha del horario a buscar para cambiar la tutoría.
+		 * @param horario_nuevo Fecha del horario para establecer la nueva tutoría.
+		 * @param nueva_ubicacion Valor de la nueva fecha.
+		 */
     	void cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion);
+
+		/**
+		 * @brief Establece un nuevo examen dada la asignatura como clave y la fecha como valor.
+		 * @param asignatura Asignatura la cual actúa como clave.
+		 * @param fecha Valor de la clave 'asignatura'.
+		 */
 		void programarExamen(const std::string & asignatura, const std::string & fecha);
+
+		/**
+		 * @brief Eliminamos la fecha de un examen que ya estaba establecido
+		 * @param asignatura Asignatura que buscamos en las claves para eliminar la fecha de examen.
+		 */
 		void eliminarFechaExamen(const std::string & asignatura);
+
+		/**
+		 * @brief Cambia una fecha de examen ya establecida a otra fecha
+		 * @param asignatura La asignatura de la que se quiere cambiar la fecha.
+		 * @param nueva_fecha La fecha a la que se quiere cambiar el examen.
+		 */
     	void cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha); 
 
-		// Mostramos la información completa
+		/**
+		 * @brief Mostramos el contenido del objeto 'Profesor' de una forma serializada.
+		 */
 		void mostrar() const;
 };
 
