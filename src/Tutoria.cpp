@@ -9,7 +9,7 @@ const Fecha& Tutoria::getFecha() const { return fecha; }
 int Tutoria::getHora() const { return hora; }
 const std::string& Tutoria::getDespacho() const { return despacho; }
 
-bool operator==(const Tutoria& otra) const {
+bool Tutoria::operator==(const Tutoria& otra) const {
 	return fecha==otra.fecha && hora==otra.hora;
 }
 

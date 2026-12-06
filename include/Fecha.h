@@ -1,6 +1,6 @@
 /**
- * @file fecha.h
- * @brief Cabecera de la clase fecha
+ * @file Fecha.h
+ * @brief Cabecera de la clase Fecha
  */
 
 #ifndef FECHA

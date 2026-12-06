@@ -1,6 +1,6 @@
 #include <iostream>
 #include <ctime>
-#include "include/fecha.h"
+#include "include/Fecha.h"
 
 bool Fecha::esBisiesto(int anio) {
 	return ((anio%4==0 && anio%100!=0)||anio%400==0);
