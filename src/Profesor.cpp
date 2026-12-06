@@ -6,12 +6,12 @@
 #include <iostream>
 #include "include/Profesor.h"
 #include "include/Tutoria.h"
-#include "include/fecha.h"
+#include "include/Fecha.h"
 
 // Método privado para ver si existe una cita de tutoría
-bool Profesor::existeTutoria(const Fecha& fecha, int hora) const {
+bool Profesor::existeTutoria(const Tutoria &tutoria) const {
     // Si count devuelve 1, es que el horario está en el map. Si devuelve 0, no está
-    return horas_tutoria.count(Tutoria(fecha, hora, "")) > 0;
+    return tutorias.count(tutoria) > 0;
 }
 
 // Constructor con 3 parámetros
@@ -46,27 +46,27 @@ void Profesor::anadirAsignatura(const std::string & codigo){
 }
 
 void Profesor::eliminarAsignatura(const std::string & codigo){
-    asignaturas_impartidas.erase(asignatura);
+    asignaturas_impartidas.erase(codigo);
 }
 
 // Métodos de tutorías.
-void Profesor::registrarTutoria(const Fecha& fecha, int hora, const std::string & despacho){
-	tutorias.insert(Tutoria(fecha, hora, despacho))
+void Profesor::registrarTutoria(const Tutoria &tutoria){
+	tutorias.insert(tutoria)
 }
 
-void Profesor::eliminarTutoria(const Fecha& fecha, int hora){
-	horas_tutoria.erase(Tutoria(fecha, hora, ""));
+void Profesor::eliminarTutoria(const Tutoria &tutoria){
+	tutorias.erase(tutoria);
 }
 
-void Profesor::cambiarTutoria(const Fecha& fecha, int hora, const Fecha& nueva_fecha, int nueva_hora, const std::string& nuevo_despacho){
-	if (existeTutoria(fecha, hora))
+void Profesor::cambiarTutoria(const Tutoria &vieja_tutoria, const Tutoria &nueva_tutoria){
+	if (existeTutoria(vieja_tutoria))
 	{
 		// Solo podemos cambiar la tutoría si no está ya cogida la hora.
-		if (!existeTutoria(nueva_fecha, nueva_hora)) {		
-			eliminarTutoria(fecha, hora);
-			registrarTutoria(nueva_fecha, nueva_hora, nuevo_despacho);
-		}
-	}
+		if (!(vieja_tutoria == nueva_tutoria)) {		
+			eliminarTutoria(vieja_tutoria);
+			registrarTutoria(nueva_tutoria);
+	    }
+    }
 }
 
 // Mostramos la información completa
@@ -80,7 +80,7 @@ std::ostream& operator<<(std::ostream& os, const Profesor& p) {
     os << "\n";
 
     os << "Tutorias:\n";
-    for (const auto& par : p.horas_tutoria)
+    for (const auto& par : p.tutorias)
         os << "  " << par.first << " -> " << par.second << "\n";
 
     return os;
