@@ -16,6 +16,7 @@ private:
   int id;
   std::string nombre;
   std::set<std::string> asignaturas;
+  std::map<std::string, double> notas; // codigo asignatura -> nota
 
 public:
   /**
@@ -42,6 +43,15 @@ public:
    * @return Devuelve el nombre del estudiante
    */
   std::string getNombre() const;
+
+  bool estaMatriculado(const std::string& codigo) const;
+  void matricular(const std::string& codigo);
+  void desmatricular(const std::string& codigo);
+
+  void registrarNota(const std::string& codigo, double nota);
+  double getNota(const std::string& codigo) const;
+  bool tieneNota(const std::string& codigo) const;
+  double notaMedia() const;
 
   /**
   * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'

@@ -22,6 +22,44 @@ std::string Estudiante::getNombre() const {
     return nombre;
 }
 
+bool Estudiante::estaMatriculado(const std::string& codigo) const {
+    return asignaturas.count(codigo) > 0;
+}
+
+void Estudiante::matricular(const std::string& codigo) {
+    asignaturas.insert(codigo);
+}
+
+void Estudiante::desmatricular(const std::string& codigo) {
+    asignaturas.erase(codigo); // Si no existe erase no hace nada.
+}
+
+void Estudiante::registrarNota(const std::string& codigo, double nota) {
+    if (estaMatriculado(codigo)) {
+        notas.insert(make_pair(codigo, nota));
+    }
+}
+
+double Estudiante::getNota(const std::string& codigo) const {
+    nota = -1.0;
+    std::map<std::string, double>::iterator it = notas.find(codigo)
+    if (it != notas.end())
+        nota = it->second;
+    return nota;
+}
+
+bool Estudiante::tieneNota(const std::string& codigo) const {
+    return notas.count(codigo) > 0;
+}
+
+double Estudiante::notaMedia() const {
+    double suma = 0.0;
+    for (const auto& nota : notas) {
+        suma += nota.second;
+    }
+    return suma/notas.size();
+}
+
 // Implementamos el método de la clase Estudiante para comparar dos objetos.
 bool Estudiante::operator<(const Estudiante &otro) const {
     return id < otro.id;
