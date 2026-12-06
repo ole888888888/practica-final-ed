@@ -15,6 +15,7 @@ class Asignatura {
   private:
     std::string codigo;
     std::string nombre;
+    std::map<std::string, Fecha> examenes; // convocatoria -> fecha
 
   public:
 
@@ -40,6 +41,17 @@ class Asignatura {
      * @brief Consulta de nombre de asignatura.
      */
     std::string getNombre() const;
+
+    // Métodos de exámenes.
+
+    void programarExamen(const std::string& convocatoria, const Fecha& fecha);
+    void cambiarExamen(const std::string& convocatoria, const Fecha& nueva_fecha);
+    void eliminarExamen(const std::string& convocatoria);
+
+    bool tieneExamen(const std::string& convocatoria) const; // No sé si a lo mejor es mejor que haga esto por fecha.
+    int getNumExamenes() const;
+
+    Fecha getFechaExamen(const std::string& convocatoria) const;
 
     /**
      * @brief Operador de comparación.

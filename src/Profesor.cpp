@@ -19,7 +19,7 @@ Profesor::Profesor(int id, const std::string & nombre, const std::string & depar
 		
 // Getters
 int Profesor::getId() const{
-    return id_profesor; 
+    return id_profesor;
 }
 
 std::string Profesor::getNombre() const{
