@@ -9,6 +9,8 @@
 #include <iostream>
 #include <set>
 #include <map>
+#include "Tutoria.h"
+#include "Fecha.h"
 
 /**
  * @brief Clase que guarda la información de un profesor.
@@ -20,17 +22,10 @@ class Profesor
 		std::string nombre;
 		std::string departamento;
 		std::set<std::string> asignaturas_impartidas;
-		std::map<std::string, std::string> horas_tutoria; // first: fecha (en formato toString) y second: el despacho. Ejemplo: ("15/12/2026", "Despacho 210")
-		std::map<std::string, std::string> fechas_examen; // first : Asignatura, second: fecha en formato toString. Ejemplo: ("ED", "15/12/2026")
-		
-		// Método privado para saber si un profesor imparte una asignatura dado el nombre de la asignatura
-		bool imparteAsignatura(const std::string & nombre) const;
+		std::set<Tutoria> tutorias;
 
 		// Método privado para ver si existe una cita de tutoría
-		bool existeTutoria(const std::string & horario) const;
-
-		// Método para saber si existe una fecha de examen ya establecida
-		bool existeExamen(const std::string & asignatura) const;
+		bool existeTutoria(const Fecha& fecha, int hora) const;
 
 	public:
 		
@@ -58,26 +53,31 @@ class Profesor
 		/**
 		 * @brief Consulta el las asignaturas que imparte el profesor.
 		 */
-		int getTotalAsignaturas() const;
+		int getNumAsignaturas() const;
 
 		/**
-		 * @brief Aniade una asignatura a las impartidas por el profesor.
+		 * 
+		 */
+		bool imparteAsignatura(const std::string & codigo) const;
+
+		/**
+		 * @brief Añade una asignatura a las impartidas por el profesor.
 		 * @param asignatura Asignatura a aniadir al set de asignaturas_impartidas.
 		 */
-		void anadirAsignatura(const std::string & asignatura);
+		void anadirAsignatura(const std::string & codigo);
 
 		/**
 		 * @brief Elimina una asignatura de las impartidas por el profesor.
 		 * @param asignatura Asignatura a eliminar del set de asignaturas_impartidas.
 		 */
-		void eliminarAsignatura(const std::string & asignatura);
+		void eliminarAsignatura(const std::string & codigo);
 
 		/**
 		 * @brief Registra una nueva tutoria del profesor.
 		 * @param horario Horario de la tutoria a aniadir.
 		 * @param ubicacion Ubicacion del despacho.
 		 */
-		void registrarTutoria(const std::string & horario, const std::string & ubicacion);
+		void registrarTutoria(const Fecha& fecha, int hora, const std::string& despacho);
 
 		/**
 		 * @brief Elimina una tutoria del profesor.
@@ -91,32 +91,12 @@ class Profesor
 		 * @param horario_nuevo Fecha del horario para establecer la nueva tutoría.
 		 * @param nueva_ubicacion Valor de la nueva fecha.
 		 */
-    	void cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion);
-
-		/**
-		 * @brief Establece un nuevo examen dada la asignatura como clave y la fecha como valor.
-		 * @param asignatura Asignatura la cual actúa como clave.
-		 * @param fecha Valor de la clave 'asignatura'.
-		 */
-		void programarExamen(const std::string & asignatura, const std::string & fecha);
-
-		/**
-		 * @brief Eliminamos la fecha de un examen que ya estaba establecido
-		 * @param asignatura Asignatura que buscamos en las claves para eliminar la fecha de examen.
-		 */
-		void eliminarFechaExamen(const std::string & asignatura);
-
-		/**
-		 * @brief Cambia una fecha de examen ya establecida a otra fecha
-		 * @param asignatura La asignatura de la que se quiere cambiar la fecha.
-		 * @param nueva_fecha La fecha a la que se quiere cambiar el examen.
-		 */
-    	void cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha); 
+		void cambiarTutoria(const Fecha& fecha, int hora, const Fecha& nueva_fecha, int nueva_hora, const std::string& nuevo_despacho);
 
 		/**
 		 * @brief Mostramos el contenido del objeto 'Profesor' de una forma serializada.
 		 */
-		void mostrar() const;
+		friend std::ostream& operator<<(std::ostream& os, const Profesor& p)
 };
 
 #endif

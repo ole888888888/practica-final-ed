@@ -4,24 +4,14 @@
  */
 
 #include <iostream>
-#include "Profesor.h"
-
-// Método privado para saber si un profesor imparte una asignatura dado el nombre de la asignatura
-bool Profesor::imparteAsignatura(const std::string & nombre) const{
-    // Si count devuelve 1, es que la asignatura está en el set. Si devuelve 0, no está
-    return asignaturas_impartidas.count(nombre) > 0;
-}
+#include "include/Profesor.h"
+#include "include/Tutoria.h"
+#include "include/fecha.h"
 
 // Método privado para ver si existe una cita de tutoría
-bool Profesor::existeTutoria(const std::string & horario) const{
+bool Profesor::existeTutoria(const Fecha& fecha, int hora) const {
     // Si count devuelve 1, es que el horario está en el map. Si devuelve 0, no está
-    return horas_tutoria.count(horario) > 0;
-}
-
-// Método privado para saber si existe un examen ya establecido
-bool Profesor::existeExamen(const std::string & asignatura) const
-{
-	return fechas_examen.count(asignatura) > 0;
+    return horas_tutoria.count(Tutoria(fecha, hora, "")) > 0;
 }
 
 // Constructor con 3 parámetros
@@ -40,74 +30,58 @@ std::string Profesor::getDepartamento() const{
     return departamento;
 }
 
-int Profesor::getTotalAsignaturas() const
-{
+// Métodos de asignaturas.
+int Profesor::getNumAsignaturas() const {
 	return asignaturas_impartidas.size();
 }
 
-// Métodos principales
-void Profesor::anadirAsignatura(const std::string & asignatura){
-    asignaturas_impartidas.emplace(asignatura);
+bool Profesor::imparteAsignatura(const std::string & codigo) const{
+    // Si count devuelve 1, es que la asignatura está en el set. Si devuelve 0, no está
+    return asignaturas_impartidas.count(codigo) > 0;
+}
+
+void Profesor::anadirAsignatura(const std::string & codigo){
+    asignaturas_impartidas.emplace(codigo);
     //Nota: Hacemos uso de emplace() frente a insert() por motivos de eficiencia
 }
 
-void Profesor::eliminarAsignatura(const std::string & asignatura){
+void Profesor::eliminarAsignatura(const std::string & codigo){
     asignaturas_impartidas.erase(asignatura);
 }
 
-void Profesor::registrarTutoria(const std::string & horario, const std::string & ubicacion){
-	horas_tutoria[horario] = ubicacion;
+// Métodos de tutorías.
+void Profesor::registrarTutoria(const Fecha& fecha, int hora, const std::string & despacho){
+	tutorias.insert(Tutoria(fecha, hora, despacho))
 }
 
-void Profesor::eliminarTutoria(const std::string & horario){
-	horas_tutoria.erase(horario);
+void Profesor::eliminarTutoria(const Fecha& fecha, int hora){
+	horas_tutoria.erase(Tutoria(fecha, hora, ""));
 }
 
-void Profesor::cambiarTutoria(const std::string& horario_antiguo, const std::string& horario_nuevo, const std::string& nueva_ubicacion){
-	if (existeTutoria(horario_antiguo))
+void Profesor::cambiarTutoria(const Fecha& fecha, int hora, const Fecha& nueva_fecha, int nueva_hora, const std::string& nuevo_despacho){
+	if (existeTutoria(fecha, hora))
 	{
-		eliminarTutoria(horario_antiguo);
-		registrarTutoria(horario_nuevo, nueva_ubicacion);
+		// Solo podemos cambiar la tutoría si no está ya cogida la hora.
+		if (!existeTutoria(nueva_fecha, nueva_hora)) {		
+			eliminarTutoria(fecha, hora);
+			registrarTutoria(nueva_fecha, nueva_hora, nuevo_despacho);
+		}
 	}
-}
-void Profesor::programarExamen(const std::string & asignatura, const std::string & fecha){
-	fechas_examen[asignatura] = fecha;
-}
-
-void Profesor::eliminarFechaExamen(const std::string & asignatura)
-{
-	fechas_examen.erase(asignatura);
-}
-
-void Profesor::cambiarFechaExamen(const std::string& asignatura, const std::string& nueva_fecha){
-	if (existeExamen(asignatura))
-	{
-		eliminarFechaExamen(asignatura);
-		programarExamen(asignatura, nueva_fecha);
-	}		
 }
 
 // Mostramos la información completa
-void Profesor::mostrar() const{
-	std::cout << "El profesor imparte un total de " << getTotalAsignaturas() << std::endl;
-	for (auto it = asignaturas_impartidas.begin(); it != asignaturas_impartidas.end(); ++it)
-	{
-		std::cout << *it << std::endl;
-	}
+std::ostream& operator<<(std::ostream& os, const Profesor& p) {
+    os << "Profesor " << p.id_profesor << ": " << p.nombre
+       << " (" << p.departamento << ")\n";
 
-	std::cout << "Las horas de tutoría que tiene son las siguientes: " << std::endl;
-	for (auto it = horas_tutoria.begin(); it != horas_tutoria.end(); ++it)
-	{
-		std::cout << "El día " << (*it).first << " en " << (*it).second << std::endl;
-	}
+    os << "Asignaturas: ";
+    for (const std::string& codigo : p.asignaturas_impartidas)
+        os << codigo << " ";
+    os << "\n";
 
-	std::cout << "Las fechas de exámenes que tiene son las siguientes: " << std::endl;
-	for (auto it = fechas_examen.begin(); it != fechas_examen.end(); ++it)
-	{
-		std::cout << (*it).first << " el día " << (*it).second << std::endl;
-	}
+    os << "Tutorias:\n";
+    for (const auto& par : p.horas_tutoria)
+        os << "  " << par.first << " -> " << par.second << "\n";
+
+    return os;
 }
-
-
-
-
