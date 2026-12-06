@@ -15,8 +15,7 @@ class Estudiante
 private:
   int id;
   std::string nombre;
-  // No creo que queramos usar esto, más que nada porque tenemos datos repetidos.
-  std::set<Asignatura> asignaturas;
+  std::set<std::string> asignaturas;
 
 public:
   /**
@@ -43,11 +42,6 @@ public:
    * @return Devuelve el nombre del estudiante
    */
   std::string getNombre() const;
-
-  /**
-   * @brief Método para mostrar la salida serializada
-   */
-  void mostrar() const;
 
   /**
   * @brief Operador menor para comparar 2 objetos 'Estudiante' por su 'id'

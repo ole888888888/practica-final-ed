@@ -22,14 +22,6 @@ std::string Estudiante::getNombre() const {
     return nombre;
 }
 
-// Método para serializar la del objeto Estudiante
-void Estudiante::mostrar() const {
-    std::cout << "El estudiante " << id << " con nombre " << nombre << " tiene las siguientes asignaturas: " << std::endl;
-    for (auto& asignatura : asignaturas) {
-        std::cout << asignatura << " ";
-    }
-}
-
 // Implementamos el método de la clase Estudiante para comparar dos objetos.
 bool Estudiante::operator<(const Estudiante &otro) const {
     return id < otro.id;
@@ -37,5 +29,15 @@ bool Estudiante::operator<(const Estudiante &otro) const {
 
 std::ostream& operator<<(std::ostream& os, const Estudiante& e) {
     os << e.id << " - " << e.nombre;
+
+    os << " [";
+    bool primera = true;
+    for (const std::string& codigo : e.asignaturas) {
+        if (!primera) os << ", ";
+        os << codigo;
+        primera = false;
+    }
+    os << "]";
+
     return os;
 }
