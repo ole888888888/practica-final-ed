@@ -94,7 +94,7 @@ class Profesor
 		void cambiarTutoria(const Fecha& fecha, int hora, const Fecha& nueva_fecha, int nueva_hora, const std::string& nuevo_despacho);
 
 		/**
-		 * @brief Mostramos el contenido del objeto 'Profesor' de una forma serializada.
+		 * @brief Mostramos el contenido del objeto 'Profesor' de forma serializada.
 		 */
 		friend std::ostream& operator<<(std::ostream& os, const Profesor& p)
 };
