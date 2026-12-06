@@ -1,3 +1,4 @@
+// g++ -std=c++17 -I. tests/test_estudiante.cpp src/Estudiante.cpp -o tests/test_estudiante
 #include <cassert>
 #include <iostream>
 #include "include/Estudiante.h"

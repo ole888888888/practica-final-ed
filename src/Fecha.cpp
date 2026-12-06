@@ -67,4 +67,5 @@ Fecha Fecha::hoy() {
 
 std::ostream& operator<<(std::ostream& os, const Fecha& f) {
 	os << f.dia << "/" << f.mes << "/" << f.anio;
+	return os;
 }

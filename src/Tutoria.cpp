@@ -9,6 +9,12 @@ const Fecha& Tutoria::getFecha() const { return fecha; }
 int Tutoria::getHora() const { return hora; }
 const std::string& Tutoria::getDespacho() const { return despacho; }
 
+bool Tutoria::operator<(const Tutoria& otra) const {
+	if (fecha < otra.fecha) return true;
+	if (otra.fecha < fecha) return false;
+	return hora < otra.hora; // Si es el mismo día decidimos por hora.
+}
+
 bool Tutoria::operator==(const Tutoria& otra) const {
 	return fecha==otra.fecha && hora==otra.hora;
 }

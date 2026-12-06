@@ -8,6 +8,7 @@
 
 #include <iostream>
 #include <set>
+#include <unordered_set>
 #include "Tutoria.h"
 #include "Fecha.h"
 
@@ -20,7 +21,7 @@ class Profesor
 		int id_profesor;
 		std::string nombre;
 		std::string departamento;
-		std::set<std::string> asignaturas_impartidas;
+		std::unordered_set<std::string> asignaturas_impartidas;
 		std::set<Tutoria> tutorias;
 
 		// Método privado para ver si existe una cita de tutoría

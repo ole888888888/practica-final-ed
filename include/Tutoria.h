@@ -42,6 +42,15 @@ public:
     const std::string& getDespacho() const;
 
     /**
+     * @brief Operador menor que.
+     * Es necesario para poder usar esta clase como parte de un set.
+     * La comparación se hace por fecha y la hora.
+     * @param otra Tutoria con la que comparamos el objeto implícito.
+     * @return true si this tiene una fecha anterior que otra, false en caso contrario.
+     */
+    bool operator<(const Tutoria& otra) const;
+
+    /**
 	 * @brief Operador de igualdad.
 	 * La comparación se hace por la fecha y la hora.
 	 * @param otra Tutoria con la que comparamos el objeto implícito.

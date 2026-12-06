@@ -36,8 +36,7 @@ int Profesor::getNumAsignaturas() const {
 }
 
 bool Profesor::imparteAsignatura(const std::string & codigo) const{
-    // Si count devuelve 1, es que la asignatura está en el set. Si devuelve 0, no está
-    return asignaturas_impartidas.count(codigo) > 0;
+    return asignaturas_impartidas.find(codigo) != asignaturas_impartidas.end();
 }
 
 void Profesor::anadirAsignatura(const std::string & codigo){
@@ -51,7 +50,7 @@ void Profesor::eliminarAsignatura(const std::string & codigo){
 
 // Métodos de tutorías.
 void Profesor::registrarTutoria(const Tutoria &tutoria){
-	tutorias.insert(tutoria)
+	tutorias.insert(tutoria);
 }
 
 void Profesor::eliminarTutoria(const Tutoria &tutoria){
@@ -80,8 +79,8 @@ std::ostream& operator<<(std::ostream& os, const Profesor& p) {
     os << "\n";
 
     os << "Tutorias:\n";
-    for (const auto& par : p.tutorias)
-        os << "  " << par.first << " -> " << par.second << "\n";
+    for (const auto& tutoria : p.tutorias)
+        os << tutoria << "\n";
 
     return os;
 }
