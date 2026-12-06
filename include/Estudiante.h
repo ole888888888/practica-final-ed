@@ -6,7 +6,8 @@
 #ifndef ESTUDIANTE
 #define ESTUDIANTE
 
-#include <set>
+#include <unordered_set>
+#include <unordered_map>
 #include <iostream>
 #include "Asignatura.h"
 
@@ -15,8 +16,10 @@ class Estudiante
 private:
   int id;
   std::string nombre;
-  std::set<std::string> asignaturas;
-  std::map<std::string, double> notas; // codigo asignatura -> nota
+  // Puesto que no tenemos ningún interés en mantenerlas ordenadas podemos usar unordered_set/map.
+  // Las búsquedas en estas estrucuturas de datos es O(1).
+  std::unordered_set<std::string> asignaturas;
+  std::unordered_map<std::string, double> notas; // codigo asignatura -> nota
 
 public:
   /**

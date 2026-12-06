@@ -7,6 +7,8 @@
 #define ASIGNATURA
 
 #include <iostream>
+#include <map>
+#include "include/Fecha.h"
 
 /**
  * @brief Clase que guarda la información de una asignatura.

@@ -4,7 +4,9 @@
  */
 
 #include <iostream>
-#include "Estudiante.h"
+#include <unordered_map>
+#include "include/Estudiante.h"
+#include "include/Fecha.h"
 
 // Implementamos el constructor por defecto
 Estudiante::Estudiante() : id(0), nombre(""), asignaturas() {}
@@ -42,8 +44,8 @@ void Estudiante::registrarNota(const std::string& codigo, double nota) {
 }
 
 double Estudiante::getNota(const std::string& codigo) const {
-    nota = -1.0;
-    std::map<std::string, double>::iterator it = notas.find(codigo)
+    double nota = -1.0;
+    std::unordered_map<std::string, double>::const_iterator it = notas.find(codigo);
     if (it != notas.end())
         nota = it->second;
     return nota;
@@ -55,10 +57,15 @@ bool Estudiante::tieneNota(const std::string& codigo) const {
 
 double Estudiante::notaMedia() const {
     double suma = 0.0;
-    for (const auto& nota : notas) {
-        suma += nota.second;
+
+    if(!notas.empty()) {
+        for (const auto& nota : notas) {
+            suma += nota.second;
+        }
+        return suma/notas.size();
+    } else {
+        return 0.0;
     }
-    return suma/notas.size();
 }
 
 // Implementamos el método de la clase Estudiante para comparar dos objetos.
