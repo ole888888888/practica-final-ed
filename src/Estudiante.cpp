@@ -32,11 +32,12 @@ void Estudiante::matricular(const std::string& codigo) {
 
 void Estudiante::desmatricular(const std::string& codigo) {
     asignaturas.erase(codigo); // Si no existe erase no hace nada.
+    notas.erase(codigo);
 }
 
 void Estudiante::registrarNota(const std::string& codigo, double nota) {
-    if (estaMatriculado(codigo)) {
-        notas.insert(make_pair(codigo, nota));
+    if (estaMatriculado(codigo) && nota >= 0.0 && nota <= 10.0) {
+        notas[codigo] = nota;
     }
 }
 
