@@ -14,13 +14,13 @@ int Fecha::diasEnMes(int mes, int anio) {
 	}
 }
 
-int Fecha::esValida(int dia, int mes, int anio) {
-	return 0 < mes && mes <= 12 && 0 < dia && dia <= diasEnMes(dia,mes,anio);
+bool Fecha::esValida(int dia, int mes, int anio) {
+	return 0 < mes && mes <= 12 && 0 < dia && dia <= diasEnMes(mes,anio);
 }
 
 Fecha::Fecha() {
 	// Creamos un objeto del tipo time_t y tomamos la hora actual.
-	std::time_t t = std::time();
+	std::time_t t = std::time(nullptr);
 	// Transformamos ese tiempo en formato UNIX a un struct tm.
 	std::tm* ahora = std::localtime(&t);
 	// Asignamos cada uno de los valores.
@@ -29,7 +29,7 @@ Fecha::Fecha() {
 	anio = ahora->tm_year+1900;
 }
 
-Fecha::Fecha(int dia, int, mes, int anio) : dia(dia),mes(mes),anio(anio) {}
+Fecha::Fecha(int dia, int mes, int anio) : dia(dia),mes(mes),anio(anio) {}
 
 int Fecha::getDia() const { return dia; }
 int Fecha::getMes() const { return mes; }
@@ -66,6 +66,5 @@ Fecha Fecha::hoy() {
 }
 
 std::ostream& operator<<(std::ostream& os, const Fecha& f) {
-	os << dia << "/" << mes << "/" << anio;
-	return os;
+	os << f.dia << "/" << f.mes << "/" << f.anio;
 }
