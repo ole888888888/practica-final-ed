@@ -8,11 +8,9 @@
 
 #include <iostream>
 #include <map>
+#include <string>
 #include "include/Fecha.h"
 
-/**
- * @brief Clase que guarda la información de una asignatura.
- */
 class Asignatura {
   private:
     std::string codigo;
@@ -44,15 +42,50 @@ class Asignatura {
      */
     std::string getNombre() const;
 
-    // Métodos de exámenes.
-
+    /**
+     * @brief Programa un examen para una convocatoria.
+     * @param convocatoria, Nombre de la convocatoria (clave del examen).
+     * @param fecha Fecha en la que se celebra el examen.
+     * @note Si ya existe un examen para esa convocatoria, no se modifica nada.
+     * Para cambiar su fecha se debe usar cambiarExamen.
+     */
     void programarExamen(const std::string& convocatoria, const Fecha& fecha);
+
+    /**
+     * @brief Cambia la fecha de un examen ya programado.
+     * @param convocatoria Convocatoria cuyo examen queremos modificar.
+     * @param nueva_fecha Nueva fecha del examen.
+     * @note Si no existe un examen para esa convocatoria, no se hace nada.
+     */
     void cambiarExamen(const std::string& convocatoria, const Fecha& nueva_fecha);
+
+    /**
+     * @brief Elimina el examen de una convocatoria.
+     * @param convocatoria Convocatoria cuyo examen queremos eliminar.
+     * @note Si no existe un examen para esa convocatoria, no se hace nada.
+     */
     void eliminarExamen(const std::string& convocatoria);
 
-    bool tieneExamen(const std::string& convocatoria) const; // No sé si a lo mejor es mejor que haga esto por fecha.
+
+    /**
+     * @brief Consulta si hay un examen programado para una convocatoria.
+     * @param convocatoria Convocatoria que queremos consultar.
+     * @return true si existe un examen para esa convocatoria, false en caso contrario.
+     */
+    bool tieneExamen(const std::string& convocatoria) const;
+
+    /**
+     * @brief Consulta el número de exámenes programados.
+     * @return Número de exámenes (uno por convocatoria) de la asignatura.
+     */
     int getNumExamenes() const;
 
+    /**
+     * @brief Consulta la fecha del examen de una convocatoria.
+     * @param convocatoria Convocatoria que queremos consultar.
+     * @return Fecha del examen de esa convocatoria.
+     * @pre Existe un examen para esa convocatoria (tieneExamen(convocatoria) es true).
+     */
     Fecha getFechaExamen(const std::string& convocatoria) const;
 
     /**

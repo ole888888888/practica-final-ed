@@ -12,9 +12,6 @@
 #include "Tutoria.h"
 #include "Fecha.h"
 
-/**
- * @brief Clase que guarda la información de un profesor.
- */
 class Profesor
 {
 	private:
@@ -22,6 +19,7 @@ class Profesor
 		std::string nombre;
 		std::string departamento;
 		std::unordered_set<std::string> asignaturas_impartidas;
+		// Nos interesa guardar las tutorias en un set para tenerlas ordenadas por fecha.
 		std::set<Tutoria> tutorias;
 
 		// Método privado para ver si existe una cita de tutoría
