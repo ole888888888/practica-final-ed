@@ -59,34 +59,7 @@ class SistemaMatriculas {
      * @note Si no existe ningún estudiante con dicho id, no hace nada.
      */
     void bajaEstudiante(int id);
-void SistemaMatriculas::matricular(int id, const std::string& codigo) {
-  auto ite = estudiantes.find(id); // Iterador al estudiante con id.
-  auto ita = matriculas.find(Asignatura(codigo, "", 0)); // Iterador 
 
-  // Si no existe el estudiante o la asignatura no hacemos nada.
-  if (ite == estudiantes.end() || ita == matriculas.end()) return;
-  // Si está ya matriculado no hacemos nada.
-  if (ite->second.estaMatriculado(codigo)) return; 
-
-  // Si no se ha rebasado la capacidad.
-  if (ita->second.size() < static_cast<size_t>(ita->first.getCapacidad())) {
-    ita->second.insert(id); // Añadimos el alumno a la asignatura.
-    ite->second.matricular(codigo); // Añadimos la asignatura al alumno.
-  } else {
-    // Si no hay espacio para matricularlo lo añadimos a las solicitutes.
-    solicitudes[codigo].push({id, ite->second.notaMedia()});
-  }
-}
-
-void SistemaMatriculas::desmatricular(int id, const std::string& codigo) {
-  auto ite = estudiantes.find(id);
-  auto ita = matriculas.find(Asignatura(codigo, "", 0));
-  if (ite == estudiantes.end() || ita == matriculas.end()) return;
-
-  ita->second.erase(id); // desmatriculamos de la asignatura.
-  ite->second.desmatricular(codigo); // desmatriculamos al estudiante.
-  admitirEstudiantes(ita); // Como hemos liberado una plaza podemos aceptar la siguiente solicitud.
-}
     /**
      * @brief Crea una nueva asignatura en el sistema.
      * Esta asignatura no tendrá estudiantes.
@@ -154,6 +127,32 @@ void SistemaMatriculas::desmatricular(int id, const std::string& codigo) {
      * @note Si la asignatura no existe no se hace nada.
      */
     void estudiantesPorAsignatura(const std::string& asignatura) const;
+
+    /**
+     * @brief Resumen estadístico de las notas de una asignatura.
+     * Las estadísticas se calculan solo sobre los estudiantes que tienen nota.
+     */
+    struct EstadisticasAsignatura {
+      int matriculados; // Estudiantes matriculados en la asignatura.
+      int conNota;      // De ellos, cuántos tienen nota registrada.
+      double media;     // Nota media (0.0 si conNota es 0).
+      double maxima;    // Nota máxima (0.0 si conNota es 0).
+      double minima;    // Nota mínima (0.0 si conNota es 0).
+      int aprobados;    // Estudiantes con nota >= 5.0.
+    };
+
+    /**
+     * @brief Calcula las estadísticas de notas de una asignatura.
+     * @param codigo Código de la asignatura.
+     * @return Las estadísticas, o todo a 0 si la asignatura no existe.
+     */
+    EstadisticasAsignatura estadisticas(const std::string& codigo) const;
+
+    /**
+     * @brief Cuenta los exámenes de todas las asignaturas del sistema.
+     * @return Suma de los exámenes de todas las asignaturas.
+     */
+    int totalExamenes() const;
 };
 
 #endif

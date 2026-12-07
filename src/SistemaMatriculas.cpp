@@ -120,3 +120,36 @@ void SistemaMatriculas::estudiantesPorAsignatura(const std::string& asignatura) 
     }
   }
 }
+
+SistemaMatriculas::EstadisticasAsignatura SistemaMatriculas::estadisticas(const std::string& codigo) const {
+  EstadisticasAsignatura r = {0,0, 0.0, 0.0, 0.0, 0};
+
+  auto ita = matriculas.find(Asignatura(codigo, "", 0));
+  if (ita == matriculas.end()) return;
+
+  r.matriculados = ita->second.size(); // Número de matriculados en la asignatura.
+  double suma = 0.0;
+
+  for (int id : ita->second) {
+    const Estudiante& e = estudiantes.at(id); // Buscamos el estudiante con el id.
+    
+    if (e.tieneNota(codigo)) { // Solo continuamos si el estudiante tiene una nota en esa asignatura.
+      double n = e.getNota(codigo); // Guardamos la nota.
+      if (r.conNota == 0|| n > r.maxima) r.maxima = n; // Si es la mayor lo ponemos.
+      if (r.conNota == 0|| n < r.minima) r.minima = n; // Si es la menor lo ponemos.
+      if (n >= 5.0) ++r.aprobados; // Si está aprobado lo sumamos.
+      suma+=n; // Sumamos la nota para calcular la media luego.
+      ++r.conNota;
+    }
+  }
+
+  if (r.conNota > 0) r.media = suma/r.conNota; // Evitamos división por cero.
+  return r;
+}
+
+int SistemaMatriculas::totalExamenes() const {
+  int total = 0;
+  for (const auto& par: matriculas)
+    total += par.first.getNumExamenes(); // Sumamos los exámenes de todas las asignaturas.
+  return total;
+}
