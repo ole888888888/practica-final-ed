@@ -4,9 +4,9 @@
  */
 
 #include <iostream>
-#include "include/Asignatura.h"
-#include "include/Estudiante.h"
-#include "include/Fecha.h"
+#include "Asignatura.h"
+#include "Estudiante.h"
+#include "Fecha.h"
 
 // Los string se inicializan a "" por defecto.
 Asignatura::Asignatura() : capacidad(0) {}
