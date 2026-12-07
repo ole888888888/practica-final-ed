@@ -10,7 +10,7 @@
 
 // Método privado para ver si existe una cita de tutoría
 bool Profesor::existeTutoria(const Tutoria &tutoria) const {
-    // Si count devuelve 1, es que el horario está en el map. Si devuelve 0, no está
+    // Si count devuelve 1, es que la tutoría está en el set. Si devuelve 0, no está
     return tutorias.count(tutoria) > 0;
 }
 
@@ -41,7 +41,6 @@ bool Profesor::imparteAsignatura(const std::string & codigo) const{
 
 void Profesor::anadirAsignatura(const std::string & codigo){
     asignaturas_impartidas.emplace(codigo);
-    //Nota: Hacemos uso de emplace() frente a insert() por motivos de eficiencia
 }
 
 void Profesor::eliminarAsignatura(const std::string & codigo){
