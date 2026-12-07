@@ -7,10 +7,10 @@
 #define ASIGNATURA
 
 #include <iostream>
-#include <queue>
 #include <map>
 #include <string>
-#include "include/Fecha.h"
+#include "Estudiante.h"
+#include "Fecha.h"
 
 class Asignatura
 {
@@ -18,28 +18,22 @@ private:
   std::string codigo;
   std::string nombre;
   std::map<std::string, Fecha> examenes; // convocatoria -> fecha
-
-  /**
-   * @brief Compara la prioridad para la cola de solicitudes
-   * @return true si a tiene menos prioridad que b (menor nota media; a igual media, mayor id)
-   */
-  static bool menorPrioridad(const Estudiante & a, const Estudiante & b);
-
-  std::priority_queue<Estudiante, std::vector<Estudiante>, bool (*)(const Estudiante &, const Estudiante &)> solicitudes;
+  int capacidad;
 
 public:
   /**
    * @brief Constructor por defecto
    * Inicializa tanto el código como el nombre de la asignatura a un string vacío.
    */
-  Asignatura(); // No estoy seguro de si nos conviene dejar este constructor.
+  Asignatura();
 
   /**
    * @brief Constructor con parametros.
    * @param codigo Codigo de la asignatura, este es único, lo usaremos para ordenar las asignaturas.
    * @param nombre Nombre de la asignatura.
+   * @param capacidad Número de estudiantes que se pueden matricular en la asignatura.
    */
-  Asignatura(const std::string &codigo, const std::string &nombre);
+  Asignatura(const std::string &codigo, const std::string &nombre, int capacidad);
 
   /**
    * @brief Consulta de código de asignatura.
@@ -50,6 +44,11 @@ public:
    * @brief Consulta de nombre de asignatura.
    */
   std::string getNombre() const;
+
+  /**
+   * @brief Consulta la capacidad de la asignatura.
+   */
+  int getCapacidad() const;
 
   /**
    * @brief Programa un examen para una convocatoria.
@@ -97,32 +96,12 @@ public:
   Fecha getFechaExamen(const std::string &convocatoria) const;
 
   /**
-   * @brief Añade un estudiante a la cola de solicitudes de matrícula.
-   * @param e Estudiante que ha solicitado matricularse.
-   */
-  void solicitarMatricula(const Estudiante &e);
-
-  /**
-   * @brief Admite estudiantes de la cola por mayor nota media primero.
-   * @param plazas Número máximo de estudiantes a admitir.
-   * @return Vector con los estudiantes admitidos en orden de prioridad.
-   */
-  std::vector<Estudiante> admitirEstudiantes(int plazas);
-
-  /**
-   * @brief Consulta el número de solicitudes pendientes.
-   * @return Número de estudiantes en la cola.
-   */
-  int getNumSolicitudes() const;
-
-  /**
    * @brief Operador de comparación.
    * La comparación se hace por el orden lexicográfico de los códigos de las asignaturas.
    * @param otro La otra asignatura con la que comparamos this.
    * @return true si this es menor que otro, false en caso contrario.
    */
-  bool
-  operator<(const Asignatura &otro) const;
+  bool operator<(const Asignatura &otro) const;
 
   /**
    * @brief Escribe una asignatura en un flujo de salida.
