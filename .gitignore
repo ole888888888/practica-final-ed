@@ -1,5 +1,4 @@
 *.o
-bin/
 build/
 doc/html/
 doc/latex/
