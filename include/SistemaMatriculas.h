@@ -59,7 +59,34 @@ class SistemaMatriculas {
      * @note Si no existe ningún estudiante con dicho id, no hace nada.
      */
     void bajaEstudiante(int id);
+void SistemaMatriculas::matricular(int id, const std::string& codigo) {
+  auto ite = estudiantes.find(id); // Iterador al estudiante con id.
+  auto ita = matriculas.find(Asignatura(codigo, "", 0)); // Iterador 
 
+  // Si no existe el estudiante o la asignatura no hacemos nada.
+  if (ite == estudiantes.end() || ita == matriculas.end()) return;
+  // Si está ya matriculado no hacemos nada.
+  if (ite->second.estaMatriculado(codigo)) return; 
+
+  // Si no se ha rebasado la capacidad.
+  if (ita->second.size() < static_cast<size_t>(ita->first.getCapacidad())) {
+    ita->second.insert(id); // Añadimos el alumno a la asignatura.
+    ite->second.matricular(codigo); // Añadimos la asignatura al alumno.
+  } else {
+    // Si no hay espacio para matricularlo lo añadimos a las solicitutes.
+    solicitudes[codigo].push({id, ite->second.notaMedia()});
+  }
+}
+
+void SistemaMatriculas::desmatricular(int id, const std::string& codigo) {
+  auto ite = estudiantes.find(id);
+  auto ita = matriculas.find(Asignatura(codigo, "", 0));
+  if (ite == estudiantes.end() || ita == matriculas.end()) return;
+
+  ita->second.erase(id); // desmatriculamos de la asignatura.
+  ite->second.desmatricular(codigo); // desmatriculamos al estudiante.
+  admitirEstudiantes(ita); // Como hemos liberado una plaza podemos aceptar la siguiente solicitud.
+}
     /**
      * @brief Crea una nueva asignatura en el sistema.
      * Esta asignatura no tendrá estudiantes.
@@ -96,12 +123,18 @@ class SistemaMatriculas {
     void desmatricular(int id, const std::string& codigo);
 
     /**
-     * 
+     * @brief Comprobación de matricula.
+     * @param id Id del estudiante que queremos comprobar.
+     * @param codigo Código de la asignatura que queremos comprobar.
+     * @return Devuelve si un estudiante está matriculado de una asignatura.
      */
     bool estaMatriculado(int id, const std::string& codigo) const;
 
     /**
-     * 
+     * @brief Registra una nueva nota a un estudiante en una asignatura.
+     * @param id Id del estudiante al que le registramos la nota.
+     * @param codigo Codigo de la asignatura en la que registramos la nota.
+     * @param nota Nota que registramos.
      */
     void registrarNota(int id, const std::string& codigo, double nota);
 
