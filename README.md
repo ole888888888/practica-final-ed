@@ -1,5 +1,11 @@
 # practica-final-ed 
 
+## Autores
+
+- **Eva Luque Fuentes**
+- **Manuel Delgado Cáliz**
+- **Alejandro Pérez Demets**
+
 --------------------------------------
 1. QUÉ SE HA HECHO Y CÓMO SE HA HECHO
 --------------------------------------
@@ -68,7 +74,7 @@ referencia a los archivos de documentación:
 --------------------------------------
 2. PARTES DE CADA MIEMBRO
 --------------------------------------
-
+Los integrantes del grupo hemos ido rellenando la práctica conforme encontrábamos tiempo, por esa razón no hemos asignado trabajos fijos a los integrantes sino que cada uno ha ido añadiento conforme lo consideraba oportuno.
 
 --------------------------------------
 3. FALLOS DETECTADOS
