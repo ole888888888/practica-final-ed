@@ -85,7 +85,14 @@ Actualmente todos los métodos pasan las pruebas satisfactoriamente.
 No se ha detectado ningún fallo.
 
 --------------------------------------
-4. USO DE LLM
+4. USO DE COMPILACIÓN
+--------------------------------------
+Para hacer el ejecutable y todos los ficheros objeto dentro de sus respectivas subcarpetas: make 
+Para hacer solo los subdirectorios del ejecutable y de los ficheros objeto: make dirs
+Para ejecutar el ejeecutable: make run
+Para borrar los ficheros objeto y el ejecutable con sus respectivos directorios: make clean
+
+5. USO DE LLM
 --------------------------------------
 Se ha utilizado un Modelo de Lenguaje (LLM) de forma puntual durante el desarrollo 
 de la práctica, justificándose en los siguientes aspectos:

@@ -5,8 +5,8 @@
 
 #include <iostream>
 #include <unordered_map>
-#include "include/Estudiante.h"
-#include "include/Fecha.h"
+#include "Estudiante.h"
+#include "Fecha.h"
 
 // Implementamos el constructor por defecto
 Estudiante::Estudiante() : id(0), nombre(""), asignaturas(), notas() {}
