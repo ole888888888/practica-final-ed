@@ -1,9 +1,6 @@
 # practica-final-ed 
 
-========================================================================
-PRÁCTICA FINAL: SISTEMA DE MATRÍCULAS - README
-========================================================================
-
+--------------------------------------
 1. QUÉ SE HA HECHO Y CÓMO SE HA HECHO
 --------------------------------------
 Se ha desarrollado un sistema orientado a objetos en C++ para la gestión 
@@ -68,27 +65,32 @@ referencia a los archivos de documentación:
   intentar matricular a un alumno ya matriculado o consultar información inexistente, 
   demostrando que el sistema maneja estos casos de forma robusta sin romperse.
 
+--------------------------------------
 2. PARTES DE CADA MIEMBRO
 --------------------------------------
 
 
+--------------------------------------
 3. FALLOS DETECTADOS
 --------------------------------------
 Actualmente todos los métodos pasan las pruebas satisfactoriamente. 
 No se ha detectado ningún fallo.
 
+--------------------------------------
 4. USO DE LLM
 --------------------------------------
 Se ha utilizado un Modelo de Lenguaje (LLM) de forma puntual durante el desarrollo 
 de la práctica, justificándose en los siguientes aspectos:
 
 a. Resolución de dudas técnicas y de la librería estándar:
+
    - Manejo del buffer de entrada en C++ (uso de std::cin, getline y std::ws).
    - Consultas sobre el funcionamiento de tipos de datos de la STL.
    - Comprensión de la biblioteca <ctime> para la obtención de la fecha actual 
      del sistema en el constructor de la clase Fecha.
 
 b. Redacción y estructuración de este README:
+
    El LLM no ha generado el contenido técnico desde cero, sino que se ha utilizado 
    como herramienta de apoyo para maquetar, ordenar y redactar de forma más formal 
    la información a partir de los comentarios Doxygen que nosotros mismos escribimos 
