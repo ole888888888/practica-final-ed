@@ -4,15 +4,15 @@
  */
 
 #include <iostream>
-#include "Asignatura.h"
-#include "Estudiante.h"
-#include "Fecha.h"
+#include "include/Asignatura.h"
+#include "include/Estudiante.h"
+#include "include/Fecha.h"
 
 // Los string se inicializan a "" por defecto.
-Asignatura::Asignatura() : solicitudes(menorPrioridad) {}
+Asignatura::Asignatura() : capacidad(0) {}
 
 // Constructor con dos parametros
-Asignatura::Asignatura(const std::string &codigo, const std::string &nombre) : codigo(codigo), nombre(nombre), solicitudes(menorPrioridad) {}
+Asignatura::Asignatura(const std::string &codigo, const std::string &nombre, int capacidad) : codigo(codigo), nombre(nombre), capacidad(capacidad) {}
 
 std::string Asignatura::getCodigo() const
 {
@@ -22,6 +22,11 @@ std::string Asignatura::getCodigo() const
 std::string Asignatura::getNombre() const
 {
   return nombre;
+}
+
+int Asignatura::getCapacidad() const 
+{
+  return capacidad;
 }
 
 void Asignatura::programarExamen(const std::string &convocatoria, const Fecha &fecha)
@@ -54,50 +59,6 @@ int Asignatura::getNumExamenes() const
 Fecha Asignatura::getFechaExamen(const std::string &convocatoria) const
 {
   return examenes.at(convocatoria);
-}
-
-// Método que devuelve si un Estudiante tiene menor prioridad que otro (en el .cpp no se pone el static)
-bool Asignatura::menorPrioridad(const Estudiante &a, const Estudiante &b)
-{
-  if (a.notaMedia() != b.notaMedia())
-  {
-    return a.notaMedia() < b.notaMedia();
-  }
-
-  return a.getId() > b.getId();
-}
-
-// Metemos a un Estudiante que solicita la plaza en la cola
-void Asignatura::solicitarMatricula(const Estudiante &e)
-{
-  solicitudes.push(e);
-}
-
-// Método para admitir los estudiantes de la asignatura
-std::vector<Estudiante> Asignatura::admitirEstudiantes(int plazas)
-{
-  std::vector<Estudiante> admitidos;
-
-  // La lógica es la siguiente: añadimos el Estudiante con mayor nota media,
-  // le asignamos el código de la asignatura, lo añadimos al vector de admitidos
-  // que vamos a devolver y eliminamos al estudiante de la cola con prioridad, 
-  // es decir de las solicitudes.
-  while (!solicitudes.empty() && plazas > 0)
-  {
-    Estudiante e = solicitudes.top();
-    solicitudes.pop();
-    e.matricular(codigo);
-    admitidos.push_back(e);
-    plazas--;
-  }
-
-  return admitidos;
-}
-
-// Método de consulta que devuelve el número total de solicitudes
-int Asignatura::getNumSolicitudes() const
-{
-  return solicitudes.size();
 }
 
 // Devuelve si una asignatura es menor a otra.
