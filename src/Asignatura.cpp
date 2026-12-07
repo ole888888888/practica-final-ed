@@ -11,8 +11,7 @@
 // Los string se inicializan a "" por defecto.
 Asignatura::Asignatura() : capacidad(0) {}
 
-// Constructor con dos parametros
-Asignatura::Asignatura(const std::string &codigo, const std::string &nombre, int capacidad) : codigo(codigo), nombre(nombre), capacidad(capacidad) {}
+Asignatura::Asignatura(const std::string &codigo, const std::string &nombre, int c) : codigo(codigo), nombre(nombre), capacidad(c<0 ? 0 : c) {}
 
 std::string Asignatura::getCodigo() const
 {
