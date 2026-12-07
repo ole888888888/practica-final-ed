@@ -125,7 +125,7 @@ SistemaMatriculas::EstadisticasAsignatura SistemaMatriculas::estadisticas(const 
   EstadisticasAsignatura r = {0,0, 0.0, 0.0, 0.0, 0};
 
   auto ita = matriculas.find(Asignatura(codigo, "", 0));
-  if (ita == matriculas.end()) return;
+  if (ita == matriculas.end()) return r;
 
   r.matriculados = ita->second.size(); // Número de matriculados en la asignatura.
   double suma = 0.0;
