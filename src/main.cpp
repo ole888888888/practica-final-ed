@@ -26,6 +26,7 @@ int main() {
     
     // Intentamos dar de alta un ID repetido (no debería hacer nada)
     sistema.altaEstudiantil(1, "Estudiante Repetido"); 
+    //Si el estudiante 1 no ha cambiado de nombre en la lista de abajo, la prueba es correcta.
     
     sistema.listarEstudiantes();
     std::cout << std::endl;
@@ -53,7 +54,8 @@ int main() {
     }
     // Intentamos crear una asignatura con el código repetido (no debería hacer nada)
     sistema.crearAsignatura("ED", "Estructuras Duplicada", 50);
-    
+    // Nota: Asumimos que "ED" es el código de la primera.
+
     sistema.listarAsignaturas();
     std::cout << std::endl;
 
@@ -112,6 +114,12 @@ int main() {
     std::cout << "Maxima: " << stats.maxima << std::endl;
     std::cout << "Minima: " << stats.minima << std::endl;
     std::cout << "Aprobados: " << stats.aprobados << std::endl << std::endl;
+
+    std::cout << "------------5.1 PRUEBA CONSULTAR INFORMACIÓN INEXISTENTE-----------" << std::endl;
+    std::cout << "Consultando estadísticas de una asignatura que NO existe ('FANTASMA'):" << std::endl;
+    SistemaMatriculas::EstadisticasAsignatura stats_fake = sistema.estadisticas("FANTASMA");
+    std::cout << "Matriculados (debería ser 0): " << stats_fake.matriculados << std::endl;
+    std::cout << "Media (debería ser 0): " << stats_fake.media << std::endl << std::endl;
 
     std::cout << "----------6. PRUEBA DESMATRICULACIÓN Y ADMISIÓN DE LA COLA---------" << std::endl;
     int id_a_desmatricular;
