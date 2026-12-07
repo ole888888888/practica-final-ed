@@ -89,8 +89,9 @@ No se ha detectado ningún fallo.
 --------------------------------------
 Para hacer el ejecutable y todos los ficheros objeto dentro de sus respectivas subcarpetas: make 
 Para hacer solo los subdirectorios del ejecutable y de los ficheros objeto: make dirs
-Para ejecutar el ejeecutable: make run
+Para ejecutar el ejecutable: make run
 Para borrar los ficheros objeto y el ejecutable con sus respectivos directorios: make clean
+para crear la documentación doxygen, desde el directorio padre: doxygen doc/Doxyfile
 
 5. USO DE LLM
 --------------------------------------
