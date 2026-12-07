@@ -20,6 +20,7 @@ bool Fecha::esValida(int dia, int mes, int anio) {
 
 Fecha::Fecha() {
 	// Creamos un objeto del tipo time_t y tomamos la hora actual.
+	// Mide cuántos segundos han pasado desde el 1 de enero de 1970 a las 00:00:00 UTC. 
 	std::time_t t = std::time(nullptr);
 	// Transformamos ese tiempo en formato UNIX a un struct tm.
 	std::tm* ahora = std::localtime(&t);

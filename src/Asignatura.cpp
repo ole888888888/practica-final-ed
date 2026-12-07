@@ -80,7 +80,8 @@ std::vector<Estudiante> Asignatura::admitirEstudiantes(int plazas)
 
   // La lógica es la siguiente: añadimos el Estudiante con mayor nota media,
   // le asignamos el código de la asignatura, lo añadimos al vector de admitidos
-  // que vamos a devolver y elminamos al estudiante de la cola con prioridad
+  // que vamos a devolver y eliminamos al estudiante de la cola con prioridad, 
+  // es decir de las solicitudes.
   while (!solicitudes.empty() && plazas > 0)
   {
     Estudiante e = solicitudes.top();

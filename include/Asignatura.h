@@ -24,9 +24,10 @@ private:
    * @return true si a tiene menos prioridad que b (menor nota media; a igual media, mayor id)
    */
   static bool menorPrioridad(const Estudiante & a, const Estudiante & b);
-
+                                                          //Un puntero a función que decide el orden
   std::priority_queue<Estudiante, std::vector<Estudiante>, bool (*)(const Estudiante &, const Estudiante &)> solicitudes;
-
+  //Nota: Priority_queue no permite recorrer los elementos (no tiene iteradores). Solo se accede al top().
+  //Por esta razón hemos decidido implementar las solicitudes así, ya que se revisarán por orden de preferencia.
 public:
   /**
    * @brief Constructor por defecto

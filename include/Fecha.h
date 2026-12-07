@@ -92,7 +92,7 @@ class Fecha {
 		bool operator<(const Fecha& otra) const;
 
 		/**
-		 * @brief Operador relacinal 'mayor que'.
+		 * @brief Operador relacional 'mayor que'.
 		 * La comparación se hace primero por año luego por mes y por último por día.
 		 * @param otra Fecha con la que comparamos el objeto implícito.
 		 * @return true si el objeto implícito es mayor que el pasado como parámetro, false en caso contrario.
@@ -100,7 +100,7 @@ class Fecha {
 		bool operator>(const Fecha& otra) const;
 
 		/**
-		 * @brief Operador relacinal 'menor igual que'.
+		 * @brief Operador relacional 'menor igual que'.
 		 * La comparación se hace primero por año luego por mes y por último por día.
 		 * @param otra Fecha con la que comparamos el objeto implícito.
 		 * @return true si el objeto implícito es menor o igual que el pasado como parámetro, false en caso contrario.
@@ -108,7 +108,7 @@ class Fecha {
 		bool operator<=(const Fecha& otra) const;
 
 		/**
-		 * @brief Operador relacinal 'mayor igual que'.
+		 * @brief Operador relacional 'mayor igual que'.
 		 * La comparación se hace primero por año luego por mes y por último por día.
 		 * @param otra Fecha con la que comparamos el objeto implícito.
 		 * @return true si el objeto implícito es mayor o igual que el pasado como parámetro, false en caso contrario.
